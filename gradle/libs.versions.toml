@@ -1,0 +1,7 @@
+# Libraries only this plugin uses; everything else comes from the uxm catalog.
+
+[versions]
+typesafe-config = "1.4.3"
+
+[libraries]
+typesafe-config = { module = "com.typesafe:config", version.ref = "typesafe-config" }
