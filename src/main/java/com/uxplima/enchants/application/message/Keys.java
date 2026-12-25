@@ -14,6 +14,34 @@ public enum Keys implements MessageKey {
     DOCTOR_UNWELL(
             "admin.doctor.unwell",
             "<etag:'ERROR'> <body>Something is wrong above. The console carries the whole of it."),
+    DOCTOR_CHECK_STORAGE("admin.doctor.check.storage", "storage"),
+    DOCTOR_CHECK_ENCHANTMENTS("admin.doctor.check.enchantments", "enchantments"),
+    DOCTOR_CHECK_OTHER_ENCHANTMENTS("admin.doctor.check.other-enchantments", "other enchantment plugins"),
+    DOCTOR_CHECK_PLACEHOLDERS("admin.doctor.check.placeholders", "placeholders"),
+    DOCTOR_CHECK_CLAIMS("admin.doctor.check.claims", "claims"),
+    DOCTOR_CHECK_WINDOWS("admin.doctor.check.windows", "menus"),
+    DOCTOR_STORAGE_ANSWERED("admin.doctor.storage.answered", "the database answered: <where>"),
+    DOCTOR_STORAGE_SILENT(
+            "admin.doctor.storage.silent",
+            "the storage did not answer, so preferences and cooldowns are lost on a restart"),
+    DOCTOR_ENCHANTMENTS_NONE(
+            "admin.doctor.enchantments.none",
+            "no enchantment was read, so the anvil, the table and the books offer nothing"),
+    DOCTOR_ENCHANTMENTS_READ("admin.doctor.enchantments.read", "<found> read"),
+    DOCTOR_OTHER_ENCHANTMENTS_PRESENT(
+            "admin.doctor.other-enchantments.present",
+            "another enchantment plugin answered, and its enchantments count here too"),
+    DOCTOR_OTHER_ENCHANTMENTS_ABSENT(
+            "admin.doctor.other-enchantments.absent", "none answered, so a conflict that names one does nothing"),
+    DOCTOR_PLACEHOLDERS_PUBLISHED("admin.doctor.placeholders.published", "published"),
+    DOCTOR_PLACEHOLDERS_ABSENT(
+            "admin.doctor.placeholders.absent",
+            "PlaceholderAPI is missing or loaded after this plugin, so our placeholders show nothing"),
+    DOCTOR_CLAIMS_PRESENT("admin.doctor.claims.present", "a claim plugin answered"),
+    DOCTOR_CLAIMS_ABSENT(
+            "admin.doctor.claims.absent", "no claim plugin is installed, so the block rules apply everywhere"),
+    DOCTOR_WINDOWS_NONE("admin.doctor.windows.none", "no menu file was read, so no menu can open"),
+    DOCTOR_WINDOWS_READ("admin.doctor.windows.read", "<count> read"),
     RELOADED("admin.reloaded", "<tag:'ENCHANTS'> <body>The configuration is loaded again, in <value><ms><body> ms."),
     RELOAD_FAILED("admin.reload-failed", "<etag:'ERROR'> <body>The reload failed. The console holds the reason."),
     CONTENT_BROKEN(
@@ -190,15 +218,17 @@ public enum Keys implements MessageKey {
             "<etag:'ERROR'> <body>Something went wrong while running this command. The console holds the reason."),
     COMMAND_ON_COOLDOWN(
             "command.on-cooldown", "<etag:'ERROR'> <body>Wait <value><time><body> before you use this again."),
+    COMMAND_USAGE_HEADER("command.usage-header", "<h:'Usage'>"),
     COMMAND_HELP_HEADER(
             "command.help-header", "<h:'Help'> <dim>/<value><command> <dim>(<value><page><dim>/<value><pages><dim>)"),
-    COMMAND_HELP_COMMAND("command.help-command", "<value><command>"),
-    COMMAND_HELP_SEPARATOR("command.help-separator", "<dim> : "),
-    COMMAND_HELP_DESCRIPTION("command.help-description", "<subtext><description>"),
+    COMMAND_HELP_ENTRY("command.help-entry", "<value>/<command><dim><arguments> • <subtext><description>"),
+    COMMAND_HELP_ENTRY_BARE("command.help-entry-bare", "<value>/<command><dim><arguments>"),
     COMMAND_HELP_FILL_HINT("command.help-fill-hint", "<cta>Click<subtext> to write this command."),
     COMMAND_HELP_PAGE_HINT("command.help-page-hint", "<subtext>Page <value><page>"),
     COMMAND_HELP_PREVIOUS("command.help-previous", "<value>« previous"),
     COMMAND_HELP_NEXT("command.help-next", "<value>next »");
+
+    public static final String DOCTOR_CHECKS = "admin.doctor.check";
 
     private final String path;
     private final String defaultTemplate;
