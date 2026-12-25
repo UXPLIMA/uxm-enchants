@@ -20,6 +20,7 @@ public enum Keys implements MessageKey {
     DOCTOR_CHECK_PLACEHOLDERS("admin.doctor.check.placeholders", "placeholders"),
     DOCTOR_CHECK_CLAIMS("admin.doctor.check.claims", "claims"),
     DOCTOR_CHECK_WINDOWS("admin.doctor.check.windows", "menus"),
+    DOCTOR_STORAGE_ANSWERED("admin.doctor.storage.answered", "the database answered: <where>"),
     DOCTOR_STORAGE_SILENT(
             "admin.doctor.storage.silent",
             "the storage did not answer, so preferences and cooldowns are lost on a restart"),
