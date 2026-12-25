@@ -40,13 +40,14 @@ import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.content.ContentNames;
 import com.uxplima.uxmlib.health.HealthCheck;
+import com.uxplima.uxmlib.health.HealthLines;
 import com.uxplima.uxmlib.health.HealthReport;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 import com.uxplima.uxmlib.text.Text;
 import com.uxplima.uxmlib.text.message.Messages;
 import org.jspecify.annotations.Nullable;
 
-@FromConfig(value = AdminCommand.KEY, fallbackName = "uxmenchants", description = "Administer the plugin")
+@FromConfig(value = AdminCommand.KEY, fallbackName = "uxmenchants", description = "Manage the enchantments")
 public final class AdminCommand {
 
     public static final String KEY = "uxmenchants";
@@ -115,16 +116,13 @@ public final class AdminCommand {
         messages.send(sender.bukkit(), Keys.USAGE);
     }
 
-    @FromConfig(value = "version", fallbackName = "version", description = "Read the version this server runs")
+    @FromConfig(value = "version", fallbackName = "version", description = "Show the plugin version")
     @Permission("uxmenchants.admin.version")
     public void version(Sender sender) {
         messages.send(sender.bukkit(), Keys.VERSION, Text.placeholder("version", version));
     }
 
-    @FromConfig(
-            value = "doctor",
-            fallbackName = "doctor",
-            description = "Say how this plugin is, in one line per thing that can be wrong")
+    @FromConfig(value = "doctor", fallbackName = "doctor", description = "Check the plugin and list any problem")
     @Permission("uxmenchants.admin.doctor")
     public void doctor(Sender sender) {
         messages.send(sender.bukkit(), Keys.DOCTOR_HEADER);
@@ -132,6 +130,7 @@ public final class AdminCommand {
     }
 
     private void say(Sender sender, HealthReport report) {
+        HealthLines lines = new HealthLines(messages, Keys.DOCTOR_CHECKS);
         for (HealthReport.Entry entry : report.entries()) {
             messages.send(
                     sender.bukkit(),
@@ -140,13 +139,13 @@ public final class AdminCommand {
                         case WARN -> Keys.DOCTOR_WARN;
                         case FAIL -> Keys.DOCTOR_FAIL;
                     },
-                    Text.placeholder("check", entry.name()),
-                    Text.placeholder("said", entry.result().message()));
+                    Text.component("check", lines.name(sender.bukkit(), entry)),
+                    Text.component("said", lines.said(sender.bukkit(), entry)));
         }
         messages.send(sender.bukkit(), report.hasFailure() ? Keys.DOCTOR_UNWELL : Keys.DOCTOR_WELL);
     }
 
-    @FromConfig(value = "editor", fallbackName = "editor", description = "Open the in game editor")
+    @FromConfig(value = "editor", fallbackName = "editor", description = "Open the editor")
     @Permission("uxmenchants.admin.editor")
     @PlayerOnly
     public void editor(Sender sender) {
@@ -157,7 +156,7 @@ public final class AdminCommand {
         editor.open(player(sender));
     }
 
-    @FromConfig(value = "reload", fallbackName = "reload", description = "Read the configuration and the content again")
+    @FromConfig(value = "reload", fallbackName = "reload", description = "Reload the config and content files")
     @Permission("uxmenchants.admin.reload")
     public void reload(Sender sender) {
         long startedAt = System.nanoTime();
@@ -179,10 +178,7 @@ public final class AdminCommand {
         messages.send(sender.bukkit(), Keys.RELOADED, Text.placeholder("ms", String.valueOf(millis)));
     }
 
-    @FromConfig(
-            value = "apply",
-            fallbackName = "apply",
-            description = "Put an enchantment on the item in the sender's hand")
+    @FromConfig(value = "apply", fallbackName = "apply", description = "Put an enchantment on the item in your hand")
     @Permission("uxmenchants.admin.apply")
     @PlayerOnly
     public void applyToHeld(
@@ -206,7 +202,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "remove",
             fallbackName = "remove",
-            description = "Take an enchantment off the item in the sender's hand")
+            description = "Take an enchantment off the item in your hand")
     @Permission("uxmenchants.admin.remove")
     @PlayerOnly
     public void removeFromHeld(
@@ -231,7 +227,7 @@ public final class AdminCommand {
                         () -> messages.send(player, Keys.ENCHANT_NOT_ON_ITEM, text.name(player, found.get())));
     }
 
-    @FromConfig(value = "give", fallbackName = "give", description = "Give a book of one enchantment")
+    @FromConfig(value = "give", fallbackName = "give", description = "Give a player an enchanted book")
     @Permission("uxmenchants.admin.give")
     public void give(
             Sender sender,
@@ -251,10 +247,7 @@ public final class AdminCommand {
         handOver(sender, target, found.get(), Math.min(level, found.get().maximumLevel()));
     }
 
-    @FromConfig(
-            value = "giverandom",
-            fallbackName = "giverandom",
-            description = "Give a random book, drawn from one rarity or one type, between two levels")
+    @FromConfig(value = "giverandom", fallbackName = "giverandom", description = "Give a random book by rarity or type")
     @Permission("uxmenchants.admin.give")
     public void giveRandom(
             Sender sender,
@@ -298,7 +291,10 @@ public final class AdminCommand {
                 EnchantmentText.level(level));
     }
 
-    @FromConfig(value = "export", fallbackName = "export", description = "What the held item carries")
+    @FromConfig(
+            value = "export",
+            fallbackName = "export",
+            description = "Show the enchantments on the item in your hand")
     @Permission("uxmenchants.admin.export")
     @PlayerOnly
     public void export(Sender sender) {
@@ -321,7 +317,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "strip",
             fallbackName = "strip",
-            description = "Take every enchantment of ours off the inventory of every player who is in one world")
+            description = "Remove custom enchantments from everyone in a world")
     @Permission("uxmenchants.admin.strip")
     public void strip(Sender sender, @Arg("world") String worldName) {
         World world = server.getWorld(worldName);
@@ -343,10 +339,7 @@ public final class AdminCommand {
                         Text.placeholder("world", world.getName())));
     }
 
-    @FromConfig(
-            value = "import",
-            fallbackName = "import",
-            description = "Bring what another product left on players' items across to ours")
+    @FromConfig(value = "import", fallbackName = "import", description = "Import enchantments from another plugin")
     @Permission("uxmenchants.admin.import")
     public void bringAcross(Sender sender, @Arg("product") String product) {
         if (!EnchantmentImport.knows(product)) {

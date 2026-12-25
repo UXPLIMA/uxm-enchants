@@ -37,7 +37,7 @@ import com.uxplima.uxmlib.text.language.LanguageChoices;
 import com.uxplima.uxmlib.text.language.LanguageNames;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(value = EnchantsCommand.KEY, fallbackName = "enchants", description = "Read what the enchantments do")
+@FromConfig(value = EnchantsCommand.KEY, fallbackName = "enchants", description = "Open the enchantment guide")
 public final class EnchantsCommand {
 
     public static final String KEY = "enchants";
@@ -80,7 +80,7 @@ public final class EnchantsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "groups", fallbackName = "groups", description = "Open the grouped wiki")
+    @FromConfig(value = "groups", fallbackName = "groups", description = "Browse the enchantments by group")
     @PlayerOnly
     public void groups(Sender sender) {
         menus.openGrouped(player(sender));
@@ -101,10 +101,7 @@ public final class EnchantsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(
-            value = "list",
-            fallbackName = "list",
-            description = "Say what this server defines, one line per enchantment")
+    @FromConfig(value = "list", fallbackName = "list", description = "List every enchantment")
     public void list(Sender sender) {
         Catalogue catalogue = content.catalogue();
         List<CustomEnchantment> all = catalogue.sorted();
@@ -125,7 +122,7 @@ public final class EnchantsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "limit", fallbackName = "limit", description = "Print the whole limit calculation")
+    @FromConfig(value = "limit", fallbackName = "limit", description = "Show how your enchantment limit is worked out")
     @PlayerOnly
     public void limit(Sender sender) {
         Player player = player(sender);
@@ -153,7 +150,10 @@ public final class EnchantsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "descriptions", fallbackName = "descriptions")
+    @FromConfig(
+            value = "descriptions",
+            fallbackName = "descriptions",
+            description = "Show or hide enchantment descriptions on items")
     @PlayerOnly
     public void descriptions(Sender sender) {
         Player player = player(sender);
@@ -162,10 +162,7 @@ public final class EnchantsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(
-            value = "lang",
-            fallbackName = "lang",
-            description = "Say what language this player reads this plugin in")
+    @FromConfig(value = "lang", fallbackName = "lang", description = "Show your language and the ones you can pick")
     @PlayerOnly
     public void language(Sender sender) {
         Player player = player(sender);
@@ -177,10 +174,7 @@ public final class EnchantsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(
-            value = "lang-set",
-            fallbackName = "lang set",
-            description = "Read this plugin in one language, whatever the client is set to")
+    @FromConfig(value = "lang-set", fallbackName = "lang set", description = "Choose the language you read")
     @PlayerOnly
     public void setLanguage(Sender sender, @Arg("language") @SuggestUsing(LanguageSuggestions.KEY) String language) {
         Player player = player(sender);
@@ -206,10 +200,7 @@ public final class EnchantsCommand {
     }
 
     @Permission(USE)
-    @FromConfig(
-            value = "lang-reset",
-            fallbackName = "lang reset",
-            description = "Follow the client again, as a player who never chose anything does")
+    @FromConfig(value = "lang-reset", fallbackName = "lang reset", description = "Go back to your game's language")
     @PlayerOnly
     public void resetLanguage(Sender sender) {
         Player player = player(sender);
@@ -223,7 +214,7 @@ public final class EnchantsCommand {
     @FromConfig(
             value = "lang-set-player",
             fallbackName = "lang set-player",
-            description = "Set the language another player reads")
+            description = "Set another player's language")
     @Permission("uxmenchants.admin.language")
     public void setLanguageOf(
             Sender sender,
@@ -235,7 +226,7 @@ public final class EnchantsCommand {
     @FromConfig(
             value = "lang-reset-player",
             fallbackName = "lang reset-player",
-            description = "Clear the language another player chose")
+            description = "Clear another player's language choice")
     @Permission("uxmenchants.admin.language")
     public void resetLanguageOf(Sender sender, @Arg("player") @SuggestUsing(PlayerNames.KEY) String name) {
         anotherPlayer().reset(sender.bukkit(), name);

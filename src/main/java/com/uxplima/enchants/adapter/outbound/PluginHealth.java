@@ -4,6 +4,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
+import com.uxplima.enchants.application.message.Keys;
 import com.uxplima.uxmlib.health.HealthCheck;
 import com.uxplima.uxmlib.health.HealthResult;
 
@@ -16,17 +17,15 @@ public final class PluginHealth {
                 "storage",
                 () -> answers.getAsBoolean()
                         ? HealthResult.ok(where.get())
-                        : HealthResult.fail(
-                                "the storage did not answer: no preference and no cooldown survives" + " a restart"));
+                        : HealthResult.fail(Keys.DOCTOR_STORAGE_SILENT));
     }
 
     public static HealthCheck enchantments(IntSupplier read) {
         return check("enchantments", () -> {
             int found = read.getAsInt();
             return found == 0
-                    ? HealthResult.fail(
-                            "no enchantment was read: the anvil, the table and the books offer" + " nothing")
-                    : HealthResult.ok(found + " enchantments read");
+                    ? HealthResult.fail(Keys.DOCTOR_ENCHANTMENTS_NONE)
+                    : HealthResult.ok(Keys.DOCTOR_ENCHANTMENTS_READ, "found", found);
         });
     }
 
@@ -34,35 +33,32 @@ public final class PluginHealth {
         return check(
                 "other enchantments",
                 () -> active.getAsBoolean()
-                        ? HealthResult.ok("another enchantment plugin answered: the anvil and the table read"
-                                + " its enchantments too")
-                        : HealthResult.ok(
-                                "no other enchantment plugin answered, so a conflict naming one" + " matches nothing"));
+                        ? HealthResult.ok(Keys.DOCTOR_OTHER_ENCHANTMENTS_PRESENT)
+                        : HealthResult.ok(Keys.DOCTOR_OTHER_ENCHANTMENTS_ABSENT));
     }
 
     public static HealthCheck placeholders(BooleanSupplier registered) {
         return check(
                 "placeholders",
                 () -> registered.getAsBoolean()
-                        ? HealthResult.ok("the expansion is registered")
-                        : HealthResult.warn(
-                                "no expansion is registered: PlaceholderAPI is not installed, or it loaded after us"));
+                        ? HealthResult.ok(Keys.DOCTOR_PLACEHOLDERS_PUBLISHED)
+                        : HealthResult.warn(Keys.DOCTOR_PLACEHOLDERS_ABSENT));
     }
 
     public static HealthCheck claims(BooleanSupplier installed) {
         return check(
                 "claims",
                 () -> installed.getAsBoolean()
-                        ? HealthResult.ok("a claim plugin answered")
-                        : HealthResult.ok("no claim plugin is installed, so the block rules apply everywhere"));
+                        ? HealthResult.ok(Keys.DOCTOR_CLAIMS_PRESENT)
+                        : HealthResult.ok(Keys.DOCTOR_CLAIMS_ABSENT));
     }
 
     public static HealthCheck windows(java.util.function.IntSupplier read) {
         return check("windows", () -> {
             int count = read.getAsInt();
             return count == 0
-                    ? HealthResult.fail("no window was read: nothing this plugin draws can open")
-                    : HealthResult.ok(count + " read");
+                    ? HealthResult.fail(Keys.DOCTOR_WINDOWS_NONE)
+                    : HealthResult.ok(Keys.DOCTOR_WINDOWS_READ, "count", count);
         });
     }
 
